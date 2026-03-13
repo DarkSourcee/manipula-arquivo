@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Currículo</title>
+</head>
+
+<body>
+
+<h2>Gerar Currículo</h2>
+
+<input id="nome" placeholder="Digite seu nome">
+
+<button onclick="gerar()">Gerar PDF</button>
+
+<script>
+
+async function gerar(){
+
+const nome = document.getElementById("nome").value
+
+const form = new FormData()
+
+form.append("nome", nome)
+
+const resposta = await fetch("/gerar", {
+method:"POST",
+body:form
+})
+
+const blob = await resposta.blob()
+
+const url = URL.createObjectURL(blob)
+
+window.open(url)
+
+}
+
+</script>
+
+</body>
+
+</html>
